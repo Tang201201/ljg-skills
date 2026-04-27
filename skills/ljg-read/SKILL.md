@@ -208,11 +208,14 @@ version: "1.0.0"
 - **术语表**：英文 / 中文翻译 / 本文含义 / 出现位置
 - **下一步线索**：这个问题在哪里被继续推进了？给具体的文章或章节，不给书单
 
-### 6. 写入 Markdown 文件
+### 6. 按需写入 Markdown 文件
 
-1. 运行 `date +%Y%m%dT%H%M%S` 获取时间戳
-2. 运行 `date "+%Y-%m-%d %a %H:%M"` 获取可读时间
-3. 写入 `~/Documents/notes/{时间戳}--伴读-{文本关键词}__reading.md`
+1. 先在对话中输出完整 Markdown 成品
+2. 只有在用户明确要求保存时才落盘
+3. 优先写入用户指定路径
+4. 若上下文明确在 live Obsidian vault：
+   - 研究/论文/产业内容默认写到 `04 Research Hub 研究中枢/01 Memos/{文本关键词} - Reading Companion.md`
+   - 一般思想/随笔/人文内容默认写到 `91 Thinking Archive 思想归档/{文本关键词} - Reading Companion.md`
 
 Markdown 文件结构：
 ```markdown

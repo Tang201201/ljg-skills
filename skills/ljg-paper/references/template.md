@@ -1,47 +1,110 @@
 ---
-title: paper-{简短标题}
-date: {YYYY-MM-DD}
-tags: [paper]
-identifier: {YYYYMMDDTHHMMSS}
-source: {URL 或来源描述}
-authors: {作者列表}
-venue: {发表场所/年份}
+type: research_memo
+status: active
+source_type: academic_paper
+source_note:
+source_confidence:
+big_five_layer:
+start_layer:
+constraint_layer:
+profit_layer:
+diffusion_layer:
+profit_pool:
+counter_case:
+comps: []
+review_date:
+updated:
+tags:
+  - research/memo
+  - source/paper
+  - source/science
 ---
 
-# 问题
+# [论文标题]
 
-{真实的困境是什么？用一个让外行也好奇的问题开头。}
+## 基本信息
+- 论文标题：
+- 作者 / 机构：
+- 来源：
+- 日期：
+- 领域关键词：
+- 链接：
 
-{来龙去脉：从什么问题出发，之前试了什么，卡在哪里，这篇论文找到了什么路。}
+## 核心结论
+- 这篇论文最重要的结论是：
+- 当前判断：`技术方向信号 / 技术验证信号 / 潜在投资线索 / 噪音偏多`
+- 为什么值得记录：
 
-# 翻译
+## 问题
+- 它在解决什么真实困境：
+- 之前为什么卡住：
+- 这篇论文找到的路是什么：
 
-![overview](images/{identifier}--paper-{简短标题}-overview.png)
+## 费曼翻译
+- 核心想法：
+- 怎么做的：
+- 为什么有效：
+- 最值得记住的类比 / 画面：
 
-{把核心想法讲到外行能跟上。形式自由——类比、图、例子、递进讲解，用最适合的方式。}
+## 核心概念
+### 概念 1
+- 一句话解释：
+- 类比 / 例子：
+- 为什么重要：
 
-{需要覆盖：怎么做的、效果如何、理解全文的钥匙概念。子标题按内容需要组织，不必固定。}
+### 概念 2
+- 一句话解释：
+- 类比 / 例子：
+- 为什么重要：
 
-# 核心概念
+## 主要结果
+- 最关键结果 1：
+- 最关键结果 2：
+- 最关键结果 3：
 
-{挑出 1-3 个理解这篇论文必须过的概念，逐个拆解。}
+## 洞见
+- 这篇论文真正的思想结晶：
+- 它改变了我什么看法：
 
-{每个概念：一句话说清是什么、一个类比或例子让人秒懂、为什么少了它就跟不上后面的内容。}
+## 审稿式判断
+- 选题眼光：
+- 方法成熟度：
+- 实验诚意：
+- 写作功力：
+- 总体判断：
 
-# 洞见
+## Big Five 映射
+- big_five_layer：
+- start_layer：
+- constraint_layer：
+- profit_layer：
+- diffusion_layer：
 
-{一句话：这篇论文真正找到的思想结晶。}
+## 投资翻译
+- 这是结构变化，还是噪音：
+- 谁可能受益：
+- 谁可能被削弱：
+- 利润池先落在哪：
+- 时间窗口：
+- 当前赔率判断：
 
-{脱离论文上下文，这句话本身还有没有力量？不要复述结论，要提炼你自己看到的东西。没有就直说没有。}
+## 最强反方
+- 最强反方解释：
+- 为什么可能并不重要：
+- 为什么产业界可能不采用：
 
-# 博导审稿
+## 需要验证的硬证据
+- [ ] 量产 / 产品路线图
+- [ ] 大厂 / 云厂引用
+- [ ] capex / 订单 / 部署变化
+- [ ] 产业链专家反馈
+- [ ] earnings call 提及
 
-{像带了二十年研究生的博导在办公室跟学生聊。}
+## 路由决定
+- 建议留在：
+- 是否值得升级到 Theme：
+- 是否值得升级到 Company：
+- 是否值得生成 KPI：
+- next verification：
+- next review：
 
-{选题眼光、方法成熟度、实验诚意、写作功力。}
-
-{判决：strong accept / weak accept / borderline / weak reject / strong reject，一句话理由。}
-
-# 启发
-
-{迁移/混搭/反转三个视角试探，命中展开，全没命中说「没有」。}

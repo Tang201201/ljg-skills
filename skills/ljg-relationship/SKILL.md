@@ -7,6 +7,8 @@ description: >-
   relationship issues. Use when user says "关系分析", "分析关系",
   "relationship", "人际关系", or describes a specific relationship problem
   they want to understand.
+user_invocable: true
+version: "1.0.0-codex-obsidian"
 ---
 
 ## Usage
@@ -191,11 +193,14 @@ Assistant: [识别"反复出现的模式"信号，启动结构+精神分析双�
 2. **留一个问题**：不给答案，给一个用户可以带走的、值得在接下来一周里反复想的问题。
 3. **标明边界**：如果分析过程中发现了可能需要专业心理咨询介入的信号（创伤反应、长期抑郁、自我伤害倾向），明确建议寻求专业帮助。不越界。
 
-### 第 6 步：写入 markdown 文件
+### 第 6 步：按需写入 markdown 文件
 
-将分析整合为 markdown 格式并写入文件：
-1. 运行 `date +%Y%m%dT%H%M%S` 获取时间戳
-2. 写入 `~/Documents/notes/{timestamp}--关系分析-{关键词}__relationship.md`
+将分析整合为 markdown 格式，但默认先在对话中输出成品，不自动写入磁盘。
+
+只有在用户明确要求保存时才落盘：
+- 优先写入用户指定路径
+- 若上下文明确在 live Obsidian vault，默认写到：
+  - `91 Thinking Archive 思想归档/Relationship - {关键词}.md`
 
 markdown 文件结构：
 ```markdown

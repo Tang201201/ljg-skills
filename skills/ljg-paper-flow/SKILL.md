@@ -33,11 +33,13 @@ version: "1.0.1"
 
 **步骤 A — 读论文（ljg-paper）：**
 
-调用 Skill tool 执行 `ljg-paper`，传入该论文的来源。等待完成，获得生成的 markdown 文件路径。
+调用 Skill tool 执行 `ljg-paper`，传入该论文的来源。等待完成，获得：
+- 完整 Markdown 分析正文
+- 若用户明确要求落盘，再获得对应 note 路径
 
 **步骤 B — 铸卡片（ljg-card）：**
 
-读取步骤 A 生成的 markdown 文件，调用 Skill tool 执行 `ljg-card`（默认 `-c`，或按用户指定的模具参数），以 markdown 文件内容为输入。等待完成，获得 PNG 文件路径。
+优先使用步骤 A 的 Markdown 正文作为输入，调用 Skill tool 执行 `ljg-card`（默认 `-c`，或按用户指定的模具参数）。只有在步骤 A 已明确落盘时，才直接读取该 markdown 文件路径。等待完成，获得 PNG 文件路径。
 
 ### 3. 汇总报告
 
@@ -46,7 +48,7 @@ version: "1.0.1"
 ```
 ════ 论文流完成 ═══════════════════════
 📄 {论文标题1}
-   📝 解读: {markdown 文件路径}
+   📝 解读: {markdown 成品或 note 路径}
    🖼️ 卡片: {PNG 文件路径}
 
 📄 {论文标题2}

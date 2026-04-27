@@ -1,6 +1,8 @@
 ---
 name: ljg-learn
 description: Deep concept anatomist that deconstructs any concept through 8 exploration dimensions (history, dialectics, phenomenology, linguistics, formalization, existentialism, aesthetics, meta-philosophy) and compresses insights into an epiphany. Use when user asks to explain, dissect, or deeply understand a concept, term, or idea. Triggers on '解剖概念', '概念解剖', 'explain concept', 'learn concept', '/ljg-learn'. Produces markdown output.
+user_invocable: true
+version: "1.0.0-codex-obsidian"
 ---
 
 ## Usage
@@ -76,6 +78,10 @@ date: YYYY-MM-DD
 ```
 
 写入文件：
-1. 运行 `date +%Y%m%dT%H%M%S` 获取时间戳。
-2. 写入 `~/Documents/notes/{timestamp}--概念解剖-{概念名}__concept.md`。
-3. 报告路径，完成。
+1. 先在对话中输出完整 Markdown 成品。
+2. 只有在用户明确要求保存时才落盘。
+3. 优先写入用户指定路径；若上下文明确在 live Obsidian vault，默认写到：
+   - `91 Thinking Archive 思想归档/{概念名} - Concept.md`
+4. 如果该概念明显是投资框架或系统规则，可改写到：
+   - `09 Playbook 投资手册`
+5. 报告路径，完成。

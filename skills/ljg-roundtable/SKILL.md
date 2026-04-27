@@ -5,6 +5,8 @@ description: >-
   who invites representative figures for dialectical debate on any topic.
   Use when user says "圆桌讨论", "圆桌", "roundtable", "辩论",
   or wants to explore a topic through multi-perspective structured debate.
+user_invocable: true
+version: "1.0.0-codex-obsidian"
 ---
 
 ## Usage
@@ -91,10 +93,12 @@ Assistant: [Launches roundtable discussion on free will]
    - 生成**完整知识网络** ASCII 图：标出所有关键概念、立场、争议点及其关系
    - 列出**未解决的开放问题**（讨论中暴露但未穷尽的方向）
 
-7. **写入 markdown 文件（完整保存，一字不差）**
-   将讨论**全部原文**写入 markdown 文件，不压缩、不删减、不改写任何发言内容：
-   1. 运行 `date +%Y%m%dT%H%M%S` 获取时间戳
-   2. 写入 `~/Documents/notes/{timestamp}--圆桌-{议题关键词}__roundtable.md`
+7. **按需写入 markdown 文件（完整保存，一字不差）**
+   将讨论**全部原文**整理成 markdown，但默认先在对话中输出，不自动写入磁盘。
+   只有在用户明确要求保存时才落盘：
+   1. 优先写入用户指定路径
+   2. 若上下文明确在 live Obsidian vault，默认写到：
+      - `91 Thinking Archive 思想归档/Roundtable - {议题关键词}.md`
    3. markdown 文件结构：
       ```markdown
       ---

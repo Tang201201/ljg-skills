@@ -30,12 +30,19 @@ version: "1.0.0"
 
 输出结构依据 `references/template.md`。
 
-### Denote 文件规范
+### Codex + Obsidian 落盘规则
 
-- 时间戳：`date +%Y%m%dT%H%M%S`
-- 可读时间：`date "+%Y-%m-%d %a %H:%M"`
-- 文件名：`{时间戳}--paper-river-{简短标题}__paper_river.md`
-- 输出目录：`~/Documents/notes/`
+- 输出结构仍以 `references/template.md` 为准
+- 默认输出为对话中的完整 Markdown 成品
+- 默认不再：
+  - 写入 `~/Documents/notes/`
+  - 使用 Denote 文件名
+  - 生成 `.org`
+- 如果用户明确要求落盘：
+  - 优先写入用户指定路径
+  - 若上下文明确在 live Obsidian vault，默认主落点：
+    - `04 Research Hub 研究中枢/01 Memos/Paper River - {简短标题}.md`
+  - 若这条演化线已经成为稳定知识枢纽，可再由 Codex 审阅后考虑 `_Wiki`，但不自动升级
 
 ### YAML 文件头
 
@@ -139,13 +146,19 @@ venue: {发表场所/年份}
 - 这条演化线背后真正在发生什么变化？（不是表面的技术迭代，是更深层的认知转变）
 - 下一步最可能往哪走？
 
-### 9. 过红线 + 生成文件
+### 9. 过红线 + 按需落盘
 
 逐条扫红线。额外检查：
 - 因果链条是否连贯——把所有"它看到了什么问题"串起来读，逻辑通不通
 - 差异是否突出——每篇论文的重点是不是在讲"和前面有什么不同"
 
-读 `references/template.md`，按 Denote 规范写入 `~/Documents/notes/`。
+读 `references/template.md`，先在对话中输出完整 Markdown 成品。
+
+只有在用户明确要求保存时才落盘：
+- 优先写到用户指定路径
+- 若未指定但上下文明确是 Obsidian vault，默认写到：
+  - `04 Research Hub 研究中枢/01 Memos/Paper River - {简短标题}.md`
+- 写完后报告完整路径
 
 ## 验收
 

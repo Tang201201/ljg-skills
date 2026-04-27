@@ -20,12 +20,18 @@ version: "6.0.0"
 
 所有图表用纯 ASCII 字符。允许：`+ - | / \ > < v ^ * = ~ . : # [ ] ( ) _ , ; ! ' "` 和空格。禁止 Unicode 绘图符号。
 
-### Denote 文件规范
+### Codex + Obsidian 落盘规则
 
-- 时间戳：`date +%Y%m%dT%H%M%S`
-- 可读时间：`date "+%Y-%m-%d %a %H:%M"`
-- 文件名：`{时间戳}==z--{标题关键词}__write.md`
-- 输出目录：`~/Documents/notes/`
+- 默认输出：对话中的完整 Markdown 成品
+- 默认不再：
+  - 写入 `~/Documents/notes/`
+  - 使用 Denote 文件名
+- 如果用户明确要求落盘：
+  - 优先写入用户指定路径
+  - 若上下文明确是 live Obsidian vault，默认写到：
+    - `91 Thinking Archive 思想归档/{标题关键词}.md`
+  - 若内容明显属于投资研究，可改写到：
+    - `04 Research Hub 研究中枢/01 Memos`
 
 ### YAML 文件头
 
@@ -138,9 +144,12 @@ author: 李继刚
 
 这条覆盖一切。过不了这关，回退。
 
-## 输出
+## 输出与落盘规则
 
-1. `date +%Y%m%dT%H%M%S` 和 `date "+%Y-%m-%d %a %H:%M"` 获取时间戳
+1. 先输出完整 Markdown 成品
 2. 从观点中提取关键词作为标题
-3. 写入 `~/Documents/notes/{时间戳}==z--{标题关键词}__write.md`
+3. 只有在用户明确要求保存时才落盘：
+   - 优先写入用户指定路径
+   - 若上下文明确在 live Obsidian vault，默认写到：
+     - `91 Thinking Archive 思想归档/{标题关键词}.md`
 4. 报告路径

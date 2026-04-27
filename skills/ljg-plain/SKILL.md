@@ -22,12 +22,18 @@ version: "5.0.0"
 
 所有图表用纯 ASCII 字符。允许：`+ - | / \ > < v ^ * = ~ . : # [ ] ( ) _ , ; ! ' "` 和空格。禁止 Unicode 绘图符号。
 
-### Denote 文件规范
+### Codex + Obsidian 落盘规则
 
-- 时间戳：`date +%Y%m%dT%H%M%S`
-- 可读时间：`date "+%Y-%m-%d %a %H:%M"`
-- 文件名：`{时间戳}--plain-{简短标题}__plain.md`
-- 输出目录：`~/Documents/notes/`
+- 默认输出：对话中的完整 Markdown 成品
+- 默认不再：
+  - 写入 `~/Documents/notes/`
+  - 使用 Denote 文件名
+- 如果用户明确要求落盘：
+  - 优先写入用户指定路径
+  - 若上下文明确是 live Obsidian vault，默认写到：
+    - `91 Thinking Archive 思想归档/{简短标题} - Plain.md`
+  - 若内容明显属于研究或投资判断，可改写到：
+    - `04 Research Hub 研究中枢/01 Memos`
 
 ### YAML 文件头
 
@@ -41,7 +47,7 @@ source: {URL 或来源描述}
 ---
 ```
 
-文件写入后报告路径。
+只有在用户明确要求保存时才写入文件，并报告路径。
 
 ## 红线（每条必须过，顺序即优先级）
 
@@ -95,9 +101,15 @@ URL → WebFetch | 文本 → 直接用 | 文件路径 → Read | 概念 → 直
 
 扫完列修改清单（哪句触发什么，改前→改后）。清单不写入文件。
 
-### 4. 生成 Markdown 文件
+### 4. 按需生成 Markdown 文件
 
-按 Denote 规范获取时间戳，写出文件头 + 正文，存入 `~/Documents/notes/`。
+先在对话中输出完整 Markdown 成品。
+
+只有在用户明确要求保存时才落盘：
+- 优先写到用户指定路径
+- 若未指定但上下文明确在 Obsidian vault，默认写到：
+  - `91 Thinking Archive 思想归档/{简短标题} - Plain.md`
+- 写完后报告完整路径
 
 ## 验收
 

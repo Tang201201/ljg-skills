@@ -153,8 +153,14 @@ tags: [travel, museum, architecture]
    - {书名} — {为什么值得读}
 ```
 
-**文件命名**：使用 denote naming schema，保存到 `~/Documents/notes/` 目录：
-`{YYYYMMDDTHHMMSS}==z--{城市}旅行研究.md`
+**落盘规则**：
+- 默认先在对话中输出完整 Markdown 成品
+- 不再默认保存到 `~/Documents/notes/`
+- 如果用户明确要求保存：
+  - 优先写入用户指定路径
+  - 若上下文明确在 live Obsidian vault，默认写到：
+    - `91 Thinking Archive 思想归档/Travel - {城市}.md`
+  - 若用户只要衍生产物，PNG/HTML 仍可保留在 `~/Downloads/`
 
 **写作要求**：
 - 每个推荐必须有「为什么看」和「看什么细节」，不许空泛

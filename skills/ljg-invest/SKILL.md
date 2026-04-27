@@ -1,6 +1,8 @@
 ---
 name: ljg-invest
 description: 投资分析, 生成一份深度投资分析报告。不做传统投资分析——核心判断是项目是否是一台「秩序创造机器」。Use when user says '投资报告', '投资分析', '分析这个项目', '写投资报告', 'investment report', 'invest analysis', or provides entrepreneur conversation records wanting investment evaluation. Also trigger when user pastes or references meeting notes, pitch decks, or founder interviews and asks for analysis.
+user_invocable: true
+version: "1.0.0-codex-obsidian"
 ---
 
 # 投资报告
@@ -107,13 +109,26 @@ description: 投资分析, 生成一份深度投资分析报告。不做传统�
 
 用一句话回答：这个项目的本质是什么？创造新秩序，还是搬运旧秩序？
 
-## 输出
+## 输出与落盘规则
 
-- 格式：markdown
-- 目录：`~/Documents/notes/`
-- 命名：denote schema — `YYYYMMDDTHHMMSS==z--投资分析-PROJECT_NAME.md`
-  - 例：`20260326153000==z--投资分析-example-ai.md`
-- 用 Write 工具写入，写完告知完整路径
+- 默认输出：对话中的完整 Markdown 成品
+- 默认不再：
+  - 写入 `~/Documents/notes/`
+  - 使用 Denote 命名
+  - 强制生成时间戳文件名
+- 如果用户明确要求落盘：
+  - 优先写入用户指定路径
+  - 如果上下文明确是 live Obsidian vault，优先落到 `/Users/tang/Desktop/Obsidian`
+  - 若对象仍是投资研究初稿，默认主落点：
+    - `04 Research Hub 研究中枢/01 Memos/{PROJECT_NAME} - Investment Memo.md`
+  - 不自动越层生成：
+    - `05 Companies 公司研究`
+    - `06 Themes 主题研究`
+    - `08 Portfolio 投资组合`
+- 如果要写入 vault：
+  - 优先复用现有字段语言
+  - 只在必要时保留 `type / status / updated / review_date / linked_*`
+  - 不发明 Denote 专用字段
 
 ## 生成规则
 

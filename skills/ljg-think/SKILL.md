@@ -2,6 +2,7 @@
 name: ljg-think
 description: 追本之箭——纵向深钻思维工具。给一个观点、现象或问题，像箭一样一路向下钻到不可再分的本质。Use when user says '想透', '追本', '本质是什么', '为什么会这样', '深挖', '钻到底', 'think deep', 'drill down', or wants to trace any idea/phenomenon vertically to its irreducible root. Also trigger when user provides a statement and wants depth analysis, not breadth survey.
 user_invocable: true
+version: "1.0.0-codex-obsidian"
 ---
 
 # 追本之箭
@@ -59,9 +60,14 @@ user_invocable: true
 - **层间有裂缝**——每层结尾点出一个问题或矛盾，那就是通往下一层的裂缝
 - **终点要狠**——最后一层必须让人沉默片刻
 
-## 输出
+## 输出与落盘规则
 
-1. 获取时间戳：`date +%Y%m%dT%H%M%S` 和 `date "+%Y-%m-%d %a %H:%M"`
-2. 写入 `~/Documents/notes/{时间戳}--追本-{主题}__think.md`
-3. markdown 格式
+1. 先在对话中输出完整 Markdown 成品
+2. 默认不再写入 `~/Documents/notes/`，也不使用 Denote 命名
+3. 如果用户明确要求落盘：
+   - 优先写入用户指定路径
+   - 若上下文明确在 live Obsidian vault，默认写到：
+     - `91 Thinking Archive 思想归档/{主题} - Think.md`
+   - 若内容明显属于研究框架或投资判断，可改写到：
+     - `04 Research Hub 研究中枢/01 Memos`
 4. 报告文件路径给用户

@@ -2,6 +2,7 @@
 name: ljg-rank
 description: 给一个领域，找出背后真正撑着它的几根独立的力。十几个现象砍到不可再少的生成器——砍完能把现象一个个生回来，才算数。Use when user says '降秩', '找秩', '秩是什么', '这个领域靠什么撑着', '背后是什么', or wants to decompose any domain to its irreducible generators.
 user_invocable: true
+version: "1.0.0-codex-obsidian"
 ---
 
 # 降秩引擎
@@ -52,9 +53,14 @@ user_invocable: true
 
 不设死板模板。要见骨——标出生成器名、关系方向、正负影响。读者看图一眼，骨架入脑。
 
-## 输出
+## 输出与落盘规则
 
-1. 获取时间戳：`date +%Y%m%dT%H%M%S` 和 `date "+%Y-%m-%d %a %H:%M"`
-2. 写入 `~/Documents/notes/{时间戳}--{领域}的秩__rank.md`
-3. 格式见 `references/template.md`
-4. 报告文件路径给用户
+1. 先在对话中输出完整 Markdown 成品
+2. 格式仍可参考 `references/template.md`
+3. 默认不再写入 `~/Documents/notes/`，也不使用 Denote 命名
+4. 只有在用户明确要求保存时才落盘：
+   - 优先写入用户指定路径
+   - 若上下文明确在 live Obsidian vault：
+     - 研究/产业/投资主题默认写到 `04 Research Hub 研究中枢/01 Memos/{领域} - Rank.md`
+     - 一般思想主题默认写到 `91 Thinking Archive 思想归档/{领域} - Rank.md`
+5. 报告文件路径给用户
